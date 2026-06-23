@@ -1,0 +1,42 @@
+# Publication-style configuration matching the original notebook as closely as possible.
+experiment_name: sem_quality_default
+seed: 42
+
+paths:
+  image_dir: data/raw
+  label_csv: data/labels.csv
+  output_dir: outputs/default
+  model_path: models/final_model.h5
+
+data:
+  scales: ["0200x", "0270x", "0540x", "0950x", "2650x", "5400x"]
+  voltage: "5kV"
+  full_image_size: [2176, 2048]  # width, height; passed to cv2.resize
+  crop_height: 1024
+  patch_size: 512
+  patch_stride: 128
+  normalize: true
+  validation_modulo: 3
+  validation_remainder: 2
+  validation_fraction_within_selected_image: 0.5
+
+model:
+  legacy_singleton_axis: true
+  patch_size: 512
+  channels: 1
+  encoder_filters: 64
+  encoder_blocks: 6
+  kernel_size: 3
+  pool_size: 2
+  dropout_rate: 0.1
+  leaky_relu_alpha: 0.1
+  fusion_filters: [192, 96, 48]
+  dense_units: [1536, 192, 48]
+  output_activation: sigmoid
+
+training:
+  batch_size: 1
+  epochs: 10000
+  learning_rates: [1.0e-4, 1.0e-5]
+  patience: 100
+  augment: true

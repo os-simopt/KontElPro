@@ -1,0 +1,30 @@
+{
+  "notebook_experiment": {
+    "name": "03c_multi-model_dense_03",
+    "task": "SEM material quality regression",
+    "scales": [
+      "0200x",
+      "0270x",
+      "0540x",
+      "0950x",
+      "2650x",
+      "5400x"
+    ],
+    "input_shape_without_batch": [
+      6,
+      1,
+      512,
+      512,
+      1
+    ],
+    "train_multiscale_samples": 4602,
+    "validation_multiscale_samples": 910,
+    "best_validation_rmse_approx": 0.084,
+    "note": "Validation result from the original notebook; no independent test split was provided."
+  },
+  "manuscript_reported": {
+    "single_resolution_950x_nrmse_percent": 3.89,
+    "cnn_ensemble_nrmse_percent": 3.06,
+    "note": "Values extracted from manuscript draft text; update if final manuscript changes."
+  }
+}

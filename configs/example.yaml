@@ -1,0 +1,42 @@
+# Small smoke-test configuration using synthetic example data.
+experiment_name: sem_quality_example
+seed: 42
+
+paths:
+  image_dir: data/example/sem_tiff
+  label_csv: data/example/labels.csv
+  output_dir: outputs/example
+  model_path: outputs/example/final_model.keras
+
+data:
+  scales: ["0200x", "0270x", "0540x", "0950x", "2650x", "5400x"]
+  voltage: "5kV"
+  full_image_size: [256, 256]
+  crop_height: 256
+  patch_size: 64
+  patch_stride: 16
+  normalize: true
+  validation_modulo: 3
+  validation_remainder: 2
+  validation_fraction_within_selected_image: 0.5
+
+model:
+  legacy_singleton_axis: true
+  patch_size: 64
+  channels: 1
+  encoder_filters: 8
+  encoder_blocks: 3
+  kernel_size: 3
+  pool_size: 2
+  dropout_rate: 0.1
+  leaky_relu_alpha: 0.1
+  fusion_filters: [24, 12, 6]
+  dense_units: [64, 16]
+  output_activation: sigmoid
+
+training:
+  batch_size: 2
+  epochs: 2
+  learning_rates: [1.0e-4]
+  patience: 5
+  augment: true

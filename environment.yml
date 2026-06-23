@@ -1,0 +1,22 @@
+name: sem-quality-regression
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10.11
+  - tensorflow=2.11.1
+  - keras=2.11.0
+  - numpy=1.24.3
+  - pandas=1.5.3
+  - scipy=1.10.1
+  - scikit-learn=1.2.2
+  - scikit-image=0.19.3
+  - imageio=2.19.3
+  - imagecodecs=2023.1.23
+  - opencv=4.7.0
+  - h5py=3.8.0
+  - matplotlib=3.7.1
+  - pyyaml=6.0
+  - pip
+  - pip:
+      - -e .

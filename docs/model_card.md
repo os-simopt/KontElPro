@@ -21,12 +21,12 @@ The target labels are expert quality evaluations normalized to the range `[0, 1]
 - The repository draft does not include the complete proprietary/raw scientific dataset.
 - The ZIP draft does not include trained final weights because no model file was provided.
 - The original notebook used a patch-level train/validation split and no independent test split.
-- Example data in `data/example` are synthetic and must not be used for scientific conclusions.
+- Example data in `data/example` are a small real SEM subset and must not be used for scientific conclusions.
 - Model predictions are only meaningful for SEM images generated under comparable imaging and material conditions.
 
 ## Recommended publication steps
 
 1. Add the final trained model to a GitHub Release or track it with Git LFS.
-2. Add representative, legally shareable SEM example images.
+2. Confirm that the included SEM example subset is approved for public release.
 3. Update `CITATION.cff` after DOI assignment.
 4. Report whether the final metric is validation-only or based on an independent test set.

@@ -31,4 +31,6 @@ batch_id,quality_score
 
 ## Example data
 
-The files in `data/example/sem_tiff` are synthetic grayscale TIFFs. They are included only to test repository commands and CI behavior.
+The files in `data/example/sem_tiff` are a small real SEM subset from the original `data-multi` directory. The subset contains three labeled samples with all six magnifications and is included only to test repository commands and CI behavior.
+
+The example subset is not large enough for scientific performance claims.

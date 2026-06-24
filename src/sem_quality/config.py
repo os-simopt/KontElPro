@@ -137,7 +137,9 @@ def load_config(path: str | Path) -> ExperimentConfig:
         training=TrainingConfig(
             batch_size=int(training_cfg.get("batch_size", 1)),
             epochs=int(training_cfg.get("epochs", 10000)),
-            learning_rates=tuple(float(v) for v in _as_tuple(training_cfg.get("learning_rates", (1.0e-4, 1.0e-5)))),
+            learning_rates=tuple(
+                float(v) for v in _as_tuple(training_cfg.get("learning_rates", (1.0e-4, 1.0e-5)))
+            ),
             patience=int(training_cfg.get("patience", 100)),
             augment=bool(training_cfg.get("augment", True)),
         ),

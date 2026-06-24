@@ -1,4 +1,4 @@
-# Small smoke-test configuration using synthetic example data.
+# Small smoke-test configuration using the real SEM example subset.
 experiment_name: sem_quality_example
 seed: 42
 

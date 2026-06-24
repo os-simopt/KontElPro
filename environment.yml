@@ -12,6 +12,7 @@ dependencies:
   - scikit-learn=1.2.2
   - scikit-image=0.19.3
   - imageio=2.19.3
+  - tifffile>=2023.1
   - imagecodecs=2023.1.23
   - opencv=4.7.0
   - h5py=3.8.0

@@ -51,13 +51,17 @@ def predict_from_images(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Predict SEM material quality from six scale images.")
+    parser = argparse.ArgumentParser(
+        description="Predict SEM material quality from six scale images."
+    )
     parser.add_argument("--config", type=Path, default=Path("configs/default.yaml"))
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--images", type=Path, nargs="+", required=True)
     args = parser.parse_args()
 
-    result = predict_from_images(model_path=args.model, image_paths=args.images, config_path=args.config)
+    result = predict_from_images(
+        model_path=args.model, image_paths=args.images, config_path=args.config
+    )
     print(json.dumps(result, indent=2))
 
 

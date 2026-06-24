@@ -13,6 +13,15 @@ import cv2
 import imageio.v2 as imageio
 import numpy as np
 
+try:
+    from tensorflow.keras.utils import Sequence as KerasSequence
+except ModuleNotFoundError:  # pragma: no cover - only useful for lightweight data-only imports
+
+    class KerasSequence:  # type: ignore[no-redef]
+        """Fallback base class when TensorFlow is not installed."""
+
+        pass
+
 
 @dataclass(frozen=True)
 class SemImageMetadata:
@@ -181,7 +190,9 @@ def load_multiscale_dataset(
     selected = [m for m in metadata if m.voltage.lower() == voltage.lower()]
 
     if not selected:
-        raise FileNotFoundError(f"No SEM TIFF images matching voltage '{voltage}' found in {image_dir}.")
+        raise FileNotFoundError(
+            f"No SEM TIFF images matching voltage '{voltage}' found in {image_dir}."
+        )
 
     scale_train_images: list[np.ndarray] = []
     scale_train_labels: list[np.ndarray] = []
@@ -206,7 +217,9 @@ def load_multiscale_dataset(
                 continue
 
             image = read_grayscale_image(item.path)
-            image = preprocess_image(image, full_image_size=full_image_size, crop_height=crop_height)
+            image = preprocess_image(
+                image, full_image_size=full_image_size, crop_height=crop_height
+            )
             patches = split_into_patches(image, patch_size=patch_size, stride=patch_stride)
             patch_train, patch_val = _split_train_val_patches(
                 patches,
@@ -249,7 +262,12 @@ def load_multiscale_dataset(
         x_train = np.expand_dims(x_train, axis=2)
         x_val = np.expand_dims(x_val, axis=2)
 
-    return x_train.astype(np.float32), y_train.astype(np.float32), x_val.astype(np.float32), y_val.astype(np.float32)
+    return (
+        x_train.astype(np.float32),
+        y_train.astype(np.float32),
+        x_val.astype(np.float32),
+        y_val.astype(np.float32),
+    )
 
 
 def random_shift_reflect(image: np.ndarray, shift_y: int, shift_x: int) -> np.ndarray:
@@ -267,7 +285,7 @@ def random_shift_reflect(image: np.ndarray, shift_y: int, shift_x: int) -> np.nd
     return padded[start_y : start_y + height, start_x : start_x + width]
 
 
-class MultiScaleSequence:
+class MultiScaleSequence(KerasSequence):
     """Small Keras-compatible sequence for multi-scale SEM augmentation.
 
     The same random flip/shift is applied to all scales of a sample to preserve
@@ -319,7 +337,9 @@ class MultiScaleSequence:
             shift_x = int(self.rng.integers(-self.max_shift, self.max_shift + 1))
 
             for scale_idx in range(batch_x.shape[1]):
-                image = batch_x[sample_idx, scale_idx, 0] if legacy else batch_x[sample_idx, scale_idx]
+                image = (
+                    batch_x[sample_idx, scale_idx, 0] if legacy else batch_x[sample_idx, scale_idx]
+                )
                 if flip_y:
                     image = np.flip(image, axis=0)
                 if flip_x:

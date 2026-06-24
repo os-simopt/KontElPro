@@ -1,13 +1,24 @@
-.PHONY: install test train-example evaluate-example
+PYTHON ?= python
+
+.PHONY: install test lint format-check format train-example evaluate-example
 
 install:
-	pip install -e .[dev]
+	$(PYTHON) -m pip install -e .[dev]
 
 test:
-	pytest -q
+	$(PYTHON) -m pytest -q
+
+lint:
+	$(PYTHON) -m ruff check .
+
+format-check:
+	$(PYTHON) -m ruff format --check src scripts tests
+
+format:
+	$(PYTHON) -m ruff format src scripts tests
 
 train-example:
-	python scripts/train.py --config configs/example.yaml
+	$(PYTHON) scripts/train.py --config configs/example.yaml
 
 evaluate-example:
-	python scripts/evaluate.py --config configs/example.yaml --model outputs/example/final_model.keras
+	$(PYTHON) scripts/evaluate.py --config configs/example.yaml --model outputs/example/final_model.keras

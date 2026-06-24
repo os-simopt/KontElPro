@@ -35,7 +35,9 @@ def evaluate(config_path: str | Path, model_path: str | Path | None = None) -> d
         legacy_singleton_axis=config.model.legacy_singleton_axis,
     )
 
-    model_path = Path(model_path or config.paths.model_path or config.paths.output_dir / "final_model.keras")
+    model_path = Path(
+        model_path or config.paths.model_path or config.paths.output_dir / "final_model.keras"
+    )
     model = load_trained_model(model_path, compile=False)
     predictions = model.predict(x_val, verbose=0)
 
